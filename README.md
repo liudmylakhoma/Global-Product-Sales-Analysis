@@ -1,9 +1,12 @@
-# Global-Product-Sales-Analysis
+# Global Sales Data Analysis in Google Sheets
 
-This project is a business data analysis of global retail sales built in **Google Sheets**. The goal was to combine three raw data tables, calculate key business metrics, analyze sales across products, countries, and channels, run an ABC analysis, and build a dashboard with clear recommendations for the business.
+## About the Project
 
+This project covers cleaning, connecting, and analyzing retail sales records from **2010 to 2017** in **Google Sheets**.
 
-- **Tools Used:** Google Sheets (Pivot Tables, VLOOKUP & Logical Formulas, Data Cleaning & Validation, Conditional Formatting, Charts, ABC (Pareto) Analysis)
+I worked with three related tables—orders, products, and countries—to fix data issues, calculate key business metrics, build pivot tables, run an ABC (Pareto) analysis, and put together a clear visual summary.
+
+The goal was to see what drives sales and profit across categories, regions, and channels, check shipping times and weekly patterns, and turn those observations into practical steps for the business.
 
 - **Live Spreadsheet:** [Open Google Sheets Project](https://docs.google.com/spreadsheets/d/1snEKRr_7WrR0eCPKj6wiwl9oWgUglcCsKu6CC6oDNII/edit?usp=sharing)
   
@@ -11,56 +14,63 @@ This project is a business data analysis of global retail sales built in **Googl
 
 ---
 
-## Dataset Structure
+## Input Tables
 
-The workbook combines three connected sheets covering **1,330 orders** across **45 countries** and **12 product categories**:
+The dataset consists of three connected sheets:
 
-| Sheet | Description |
-| :--- | :--- |
-| **`Events`** | Main transaction log with order/ship dates, priority levels, sales channels, units sold, unit price, unit cost, and calculated metrics. |
-| **`Products`** | Product catalog mapping `Product ID` to `12` product categories (`item_type`). |
-| **`Countries`** | Geographic lookup table mapping `249` countries (`alpha-3` codes) to regions and sub-regions. |
+- **Events** — individual orders with order/ship dates, priority, sales channel, units sold, unit price, and unit cost.
+- **Products** — product list with `12` categories and matching product IDs.
+- **Countries** — reference table of countries with codes, regions, and sub-regions.
 
 ---
 
-## Project Workflow
+## What I Did Step by Step
 
-- **Data Cleaning & Validation:** Checked for missing values, duplicate records, and formatting inconsistencies; handled orders with missing country data by tagging them as `Unknown` so no revenue records were lost.
-- **Data Enrichment:** Used lookup formulas (`VLOOKUP`) to pull product categories and geographic details (country names, regions, sub-regions) into the main `Events` table.
-- **Feature Engineering & KPIs:** Extracted calendar attributes (`Month`, `Month №`, `Year`, `Day of Week`) and calculated `Shipping Interval`, `Total Revenue`, `Total Cost`, and `Total Profit`.
-- **Pivot Table Segmentation:** Built multi-dimensional pivot tables (`Sheets 4–10`) to evaluate performance by category, country, sales channel, shipping time, year, month, and day of the week.
-- **ABC (Pareto) Analysis:** Classified product categories into groups **A**, **B**, and **C** based on their cumulative contribution to unit sales and revenue (`Sheets 12–13`).
-- **Dashboard & Visualization:** Designed a `Minidashboard` and Pareto charts to highlight top-performing segments and trends.
-
----
-
-## Key Metrics & Results
-
-- **Total Orders:** `1,330` transactions
-- **Total Units Sold:** `6,576,524` units
-- **Total Revenue:** `$1,702,129,408.21`
-- **Total Cost:** `$1,200,694,949.21`
-- **Total Profit:** `$501,434,459.00` (~`29.46%` profit margin)
-- **Coverage:** `45` countries across `12` product categories
+1. **Checked & Cleaned Raw Data**  
+   Looked for missing values, duplicate entries, and messy formatting across the tables, and labeled orders without a country as `Unknown` so important sales data wasn't dropped.
+2. **Prepared Dates & Calculated Fields**  
+   Fixed date and text formats, pulled out year, month, and day of week, and calculated shipping intervals along with core financial metrics.
+3. **Joined Reference Data**  
+   Used `VLOOKUP` to bring product categories and geographic details into the main orders table.
+4. **Built Pivot Tables**  
+   Grouped and compared sales, profit, and volume by product category, country, region, sales channel, shipping time, period, and weekday.
+5. **Ran ABC (Pareto) Analysis**  
+   Sorted product categories into **A**, **B**, and **C** groups based on how much they add to total volume and revenue.
+6. **Made Charts & a Mini-Dashboard**  
+   Put together visual charts and summary blocks to make patterns easy to spot at a glance.
 
 ---
 
-## Main Analytical Findings
+## Skills & Tools
 
-- **Top Profit Drivers:** **Cosmetics** generates the highest profit (`$92.7M`), followed by **Office Supplies** (`$78.0M`) and **Household** (`$73.0M`). In contrast, **Beverages** (`$9.6M`) and **Personal Care** (`$14.0M`) bring the lowest total profit despite high sales volumes.
-- **ABC Analysis (2017 Unit Volume):**
-  - **Group A (up to ~80% of volume):** *Beverages, Snacks, Cosmetics, Office Supplies, Vegetables, Meat, Fruits*
-  - **Group B (80%–95% of volume):** *Household, Personal Care, Clothes*
-  - **Group C (remaining ~5%):** *Baby Food, Cereal*
-- **Balanced Sales Channels:** Offline (`50.49%` of profit, `$253.5M`) and Online (`49.51%`, `$248.0M`) contribute almost equally to the company's bottom line.
-- **Shipping Time:** Average order-to-ship interval ranges from **21 to 27 days** across categories—fastest for **Personal Care** (~`21 days`) and slowest for **Office Supplies** and **Cereal** (~`27 days`).
-- **Weekday Revenue Patterns:** Revenue peaks on **Monday** (`$275.5M`), **Friday** (`$263.8M`), and **Wednesday** (`$261.2M`), while **Tuesday** and **Thursday** show the lowest totals (~`$213M–$215M`).
+- Google Sheets
+- Pivot Tables
+- Formulas (`VLOOKUP`, `SUMIFS`, date & logic functions)
+- Data Cleaning & Formatting
+- ABC (Pareto) Analysis
+- Charts & Dashboarding
 
 ---
 
-## Business Recommendations
+## Main Takeaways
 
-1. **Prioritize High-Margin Categories:** Ensure steady inventory and warehouse capacity for top profit drivers like **Cosmetics** and **Office Supplies**, while reviewing pricing or unit costs for high-volume, low-margin lines (**Beverages**, **Personal Care**).
-2. **Invest in E-Commerce Growth:** With Online and Offline performing nearly 50/50, expanding digital promotion for high-margin goods (especially **Cosmetics**) can further boost overall profitability.
-3. **Speed Up Order Fulfillment:** Reduce the `~21–27 day` shipping interval to improve customer retention and lower order cancellation risks.
-4. **Align Marketing & Warehouse Shifts with Weekly Peaks:** Schedule promotional campaigns around **Sunday–Monday** and **Thursday–Friday**, and adjust warehouse staffing to handle higher order volumes on peak weekdays.
+- **Cosmetics**, **Office Supplies**, and **Household** stand out as key profit contributors, while high-volume categories like **Beverages** and **Personal Care** bring lower profit relative to units sold.
+- **Online** and **Offline** channels perform very evenly in terms of overall profit share.
+- Average shipping time differs across product categories (roughly from 21 to 27 days).
+- Revenue is stronger on **Monday**, **Wednesday**, and **Friday**, and softer on **Tuesday** and **Thursday**.
+- ABC grouping helps show which product lines carry the biggest share of volume and need closer attention.
+
+---
+
+## Project Highlights
+
+- Processed **1,330 orders** and over **6.5 million units** across **45 countries** and **12 categories**
+- Compared **Online** vs. **Offline** results and checked shipping intervals by category
+- Created pivot summaries, ABC groupings, charts, and a mini-dashboard
+- Formulated practical business recommendations from the analysis
+
+---
+
+## Wrap-Up
+
+This project shows how **Google Sheets** can turn messy multi-table sales data into clear, structured business insights. Combining data cleanup, formulas, pivot tables, ABC analysis, and charts makes it easier to track performance and support everyday decisions.
