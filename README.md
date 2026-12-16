@@ -3,11 +3,9 @@
 This project is a business data analysis of global retail sales built in **Google Sheets**. The goal was to combine three raw data tables, calculate key business metrics, analyze sales across products, countries, and channels, run an ABC analysis, and build a dashboard with clear recommendations for the business.
 
 
-- **Tools Used:**
-- Google Sheets (Pivot Tables, VLOOKUP & Logical Formulas, Data Cleaning & Validation, Conditional Formatting, Charts, ABC (Pareto) Analysis)
+- **Tools Used:** Google Sheets (Pivot Tables, VLOOKUP & Logical Formulas, Data Cleaning & Validation, Conditional Formatting, Charts, ABC (Pareto) Analysis)
 
-- **Live Spreadsheet:**
-- [Open Google Sheets Project](https://docs.google.com/spreadsheets/d/1snEKRr_7WrR0eCPKj6wiwl9oWgUglcCsKu6CC6oDNII/edit?usp=sharing)
+- **Live Spreadsheet:** [Open Google Sheets Project](https://docs.google.com/spreadsheets/d/1snEKRr_7WrR0eCPKj6wiwl9oWgUglcCsKu6CC6oDNII/edit?usp=sharing)
   
 - **Report Language:** English
 
